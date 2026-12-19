@@ -6,15 +6,15 @@
   
   <title>玩转Muse01 稳定连接电脑 | 廖一壶</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="Muse在云端。文件在家里电脑，渲染、转码也在电脑跑。Muse连上电脑，才能干活。 连电脑有三种方法。 方法一，Tailscale。两边装好，登录同一个账号，就能连。简单。缺点是不稳定，时通时断。 方法二，Chrome远程桌面。打开浏览器，看电脑桌面。简单。缺点也是不稳定，干活容易断。 方法三，Cloudflare隧道。设置麻烦一点。连上最稳定。重点推荐这一种。下面是做法。 准备三样东西：一个域名">
+  <meta name="description" content="Muse在云端。文件在家里电脑，渲染、转码也在电脑跑。Muse连上电脑，才能干活。 先分清：网页和浏览器插件，只能控制浏览器，开网页、点按钮、填表格，在浏览器里面。隧道直接控制电脑，Muse登录电脑，跑程序、处理文件、渲染转码，都在电脑上做。 连电脑有三种方法。 方法一，Tailscale。两边装好，登录同一个账号，就能连。简单。缺点是不稳定，时通时断。 方法二，Chrome远程桌面。真人打开浏览">
 <meta property="og:type" content="article">
 <meta property="og:title" content="玩转Muse01 稳定连接电脑">
 <meta property="og:url" content="https://washear.github.io/2026/12/19/wanzhuan-muse-01/index.html">
 <meta property="og:site_name" content="廖一壶">
-<meta property="og:description" content="Muse在云端。文件在家里电脑，渲染、转码也在电脑跑。Muse连上电脑，才能干活。 连电脑有三种方法。 方法一，Tailscale。两边装好，登录同一个账号，就能连。简单。缺点是不稳定，时通时断。 方法二，Chrome远程桌面。打开浏览器，看电脑桌面。简单。缺点也是不稳定，干活容易断。 方法三，Cloudflare隧道。设置麻烦一点。连上最稳定。重点推荐这一种。下面是做法。 准备三样东西：一个域名">
+<meta property="og:description" content="Muse在云端。文件在家里电脑，渲染、转码也在电脑跑。Muse连上电脑，才能干活。 先分清：网页和浏览器插件，只能控制浏览器，开网页、点按钮、填表格，在浏览器里面。隧道直接控制电脑，Muse登录电脑，跑程序、处理文件、渲染转码，都在电脑上做。 连电脑有三种方法。 方法一，Tailscale。两边装好，登录同一个账号，就能连。简单。缺点是不稳定，时通时断。 方法二，Chrome远程桌面。真人打开浏览">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-19T03:40:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T03:41:38.475Z">
+<meta property="article:modified_time" content="2026-12-19T03:46:05.974Z">
 <meta property="article:author" content="廖一壶">
 <meta name="twitter:card" content="summary">
   
@@ -114,17 +114,28 @@
     <div class="e-content article-entry" itemprop="articleBody">
       
         <p>Muse在云端。文件在家里电脑，渲染、转码也在电脑跑。Muse连上电脑，才能干活。</p>
+<p>先分清：网页和浏览器插件，只能控制浏览器，开网页、点按钮、填表格，在浏览器里面。隧道直接控制电脑，Muse登录电脑，跑程序、处理文件、渲染转码，都在电脑上做。</p>
 <p>连电脑有三种方法。</p>
 <p>方法一，Tailscale。两边装好，登录同一个账号，就能连。简单。缺点是不稳定，时通时断。</p>
-<p>方法二，Chrome远程桌面。打开浏览器，看电脑桌面。简单。缺点也是不稳定，干活容易断。</p>
-<p>方法三，Cloudflare隧道。设置麻烦一点。连上最稳定。重点推荐这一种。下面是做法。</p>
-<p>准备三样东西：一个域名，放到Cloudflare；电脑打开远程登录；电脑开一个文件服务。</p>
-<p>第一步，建隧道。打开Cloudflare后台，进Zero Trust，Networks，Tunnels，新建一条隧道，名字随便起，选Cloudflared。</p>
-<p>第二步，电脑装cloudflared。后台会给一条安装命令，复制到电脑终端运行。装好以后，电脑自动连上隧道，开机自动连。命令里的令牌不外发，不进聊天。</p>
-<p>第三步，加两个地址。在隧道的Public Hostnames里加两条：一个叫mac，走SSH到电脑的22端口，用来登录电脑干活；一个叫files，走HTTP到电脑的8000端口，用来打开电脑里的文件。域名放在Cloudflare，子域记录自动加。</p>
-<p>验证：浏览器打开files地址，能看到文件，就是通了。再用mac地址登录电脑，能登上，就是全通了。</p>
-<p>日常就两件事：Muse登录电脑干活；做好的文件，用files链接发到手机看。电脑接电源，关自动睡眠，连接不断。</p>
-<p>清单：域名放Cloudflare，建隧道，电脑装cloudflared，加mac和files两个地址，各验一次。完成。</p>
+<p>方法二，Chrome远程桌面。真人打开浏览器，看电脑桌面，自己操作。简单。缺点也是不稳定，Muse干活容易断。</p>
+<p>方法三，Cloudflare隧道。设置麻烦一点。连上最稳定，Muse直接控制电脑。重点推荐这一种。下面是做法，分真人操作和Muse操作。</p>
+<p>最省事的做法：把本视频链接发给你的Muse，叫它照着做。哪一步需要你帮忙，Muse会讲，你照着点就行。</p>
+<p>Mac版：</p>
+<p>准备三样东西：一个域名，放到Cloudflare；Mac打开远程登录，在设置、通用、共享里面；Mac开一个文件服务。</p>
+<p>第一步，真人操作。打开Cloudflare后台，进Zero Trust，Networks，Tunnels，新建一条隧道，选Cloudflared。</p>
+<p>第二步，真人操作。后台给一条安装命令，复制到Mac终端运行。装好以后开机自动连。命令里的令牌不外发，不进聊天。</p>
+<p>第三步，真人操作。给隧道加两个地址：mac走SSH到22端口，用来登录电脑；files走HTTP到8000端口，用来打开文件。域名放在Cloudflare，子域记录自动加。</p>
+<p>验证，Muse操作。Muse用mac地址登录Mac，能登上就是通；files地址能看到文件，就是全通。</p>
+<p>日常，Muse操作。Muse登录电脑干活，做好的文件用files链接发手机看。真人只做一件事：电脑接电源，关自动睡眠。</p>
+<p>Windows版：</p>
+<p>和Mac版三处不同：远程登录换成OpenSSH服务器；终端换成管理员PowerShell；关睡眠在电源设置里。Cloudflare后台的步骤，两边一样。</p>
+<p>准备三样东西：一个域名，放到Cloudflare；Windows装OpenSSH服务器，在设置、应用、可选功能里面添加，并启动服务；再开一个文件服务。</p>
+<p>第一步，真人操作。打开Cloudflare后台，进Zero Trust，Networks，Tunnels，新建一条隧道。这一步和Mac版一样。</p>
+<p>第二步，真人操作。后台给一条安装命令。用管理员身份打开PowerShell，粘贴运行。装好以后开机自动连。令牌不外发。</p>
+<p>第三步，真人操作。给隧道加两个地址：pc走SSH到22端口，用来登录电脑；files走HTTP到8000端口，用来打开文件。Mac版叫mac，Windows版叫pc，分得清。</p>
+<p>验证，Muse操作。Muse用pc地址登录Windows，能登上就是通；files地址能看到文件，就是全通。</p>
+<p>日常，Muse操作。Muse登录电脑干活，做好的文件用files链接发手机看。真人只做一件事：在电源设置里关自动睡眠。</p>
+<p>清单：真人做三步，建隧道、装cloudflared、加两个地址。后面验证和干活，Muse做。</p>
 
       
     </div>
