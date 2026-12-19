@@ -6,15 +6,15 @@
   
   <title>玩转Muse01 稳定连接电脑 | 廖一壶</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="只讲一件事：用隧道，随时连家里电脑。 最省事的做法：把本视频链接发给你的Muse，叫它照着做。你只提供账号。登录、验证码、滑块，Muse会讲，你自己操作。其他，Muse做。 隧道是什么：家里电脑装一个程序，主动连到Cloudflare。以后在外面，用域名就能连回家里电脑。随时连。 连上能做什么：Muse控制电脑跑程序，文件传来传去，文件直接在电脑上修改，做好的文件手机打开看。 隧道和SSH的区别：">
+  <meta name="description" content="只讲一件事：用隧道，随时连家里电脑。 最省事的做法：把本视频链接发给你的Muse，叫它照着做。你只提供账号。登录、验证码、滑块，Muse会讲，你自己操作。其他，Muse做。 先看清单：真人三步，新建隧道、装cloudflared、加两个地址。后面验证和干活，Muse做。 隧道是什么：家里电脑装一个程序，主动连到Cloudflare。以后在外面，用域名就能连回家里电脑。随时连。 连上能做什么：Mus">
 <meta property="og:type" content="article">
 <meta property="og:title" content="玩转Muse01 稳定连接电脑">
 <meta property="og:url" content="https://washear.github.io/2026/12/19/wanzhuan-muse-01/index.html">
 <meta property="og:site_name" content="廖一壶">
-<meta property="og:description" content="只讲一件事：用隧道，随时连家里电脑。 最省事的做法：把本视频链接发给你的Muse，叫它照着做。你只提供账号。登录、验证码、滑块，Muse会讲，你自己操作。其他，Muse做。 隧道是什么：家里电脑装一个程序，主动连到Cloudflare。以后在外面，用域名就能连回家里电脑。随时连。 连上能做什么：Muse控制电脑跑程序，文件传来传去，文件直接在电脑上修改，做好的文件手机打开看。 隧道和SSH的区别：">
+<meta property="og:description" content="只讲一件事：用隧道，随时连家里电脑。 最省事的做法：把本视频链接发给你的Muse，叫它照着做。你只提供账号。登录、验证码、滑块，Muse会讲，你自己操作。其他，Muse做。 先看清单：真人三步，新建隧道、装cloudflared、加两个地址。后面验证和干活，Muse做。 隧道是什么：家里电脑装一个程序，主动连到Cloudflare。以后在外面，用域名就能连回家里电脑。随时连。 连上能做什么：Mus">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-12-19T03:40:00.000Z">
-<meta property="article:modified_time" content="2026-12-19T03:48:55.348Z">
+<meta property="article:modified_time" content="2026-12-19T03:51:35.434Z">
 <meta property="article:author" content="廖一壶">
 <meta name="twitter:card" content="summary">
   
@@ -115,6 +115,7 @@
       
         <p>只讲一件事：用隧道，随时连家里电脑。</p>
 <p>最省事的做法：把本视频链接发给你的Muse，叫它照着做。你只提供账号。登录、验证码、滑块，Muse会讲，你自己操作。其他，Muse做。</p>
+<p>先看清单：真人三步，新建隧道、装cloudflared、加两个地址。后面验证和干活，Muse做。</p>
 <p>隧道是什么：家里电脑装一个程序，主动连到Cloudflare。以后在外面，用域名就能连回家里电脑。随时连。</p>
 <p>连上能做什么：Muse控制电脑跑程序，文件传来传去，文件直接在电脑上修改，做好的文件手机打开看。</p>
 <p>隧道和SSH的区别：SSH是登录电脑干活的工具，隧道是通路。家里宽带没有公网地址，SSH直接进不来。SSH走隧道，就进来了。看文件、传文件，也走隧道。</p>
@@ -123,7 +124,6 @@
 <p>第二步，电脑装cloudflared。后台给一条安装命令，复制运行。Mac粘贴到终端；Windows用管理员身份打开PowerShell粘贴运行，Windows先装OpenSSH服务器，Mac打开远程登录，这是两版唯一区别。装好以后开机自动连。令牌不外发，不进聊天。</p>
 <p>第三步，加两个地址。Mac版叫mac，Windows版叫pc，走SSH到22端口，用来登录电脑；files走HTTP到8000端口，用来打开、传输文件，电脑上先开一个文件服务。</p>
 <p>验证，Muse操作：Muse用登录地址登上电脑，files地址能看到文件，就是全通。以后随时连。电脑接电源，关自动睡眠。</p>
-<p>清单：真人三步，新建隧道、装cloudflared、加两个地址。后面验证和干活，Muse做。</p>
 
       
     </div>
